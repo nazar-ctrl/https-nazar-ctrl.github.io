@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murder mystery CIS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at bottom, #0a1333 0%, #000000 90%);
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ⭐ ЗВЁЗДЫ */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* 🌕 ЛУНА */
+.moon {
+    position: fixed;
+    top: 70px;
+    right: 100px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #cccccc 60%, #999999);
+    box-shadow: 0 0 80px rgba(255,255,255,0.7);
+    z-index: 1;
+}
+
+/* 💫 ПАДАЮЩАЯ ЗВЕЗДА */
+.shooting-star {
+    position: fixed;
+    top: 120px;
+    right: 300px;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(-45deg, white, transparent);
+    transform: rotate(-45deg);
+    animation: shoot 4s linear infinite;
+    z-index: 1;
+}
+
+@keyframes shoot {
+    0% { opacity: 0; transform: translate(0,0) rotate(-45deg); }
+    10% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-400px,400px) rotate(-45deg); }
+}
+
+/* Заголовок */
+h1 {
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Карточки */
+.cards {
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    text-align: center;
+}
+
+/* Квадрат */
+.square {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(145deg, #111933, #0b1228);
+    border-radius: 25px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0,132,255,0.3);
+    transition: 0.4s;
+}
+
+.square:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(0,132,255,0.8);
+}
+
+.square img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    transition: 0.4s;
+}
+
+.square img:hover {
+    transform: scale(1.1);
+}
+
+.price {
+    margin: 10px 0 20px 0;
+    color: #8ecbff;
+}
+
+button {
+    padding: 12px 45px;
+    border-radius: 25px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #1a2cff, #00aaff);
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* Модальное окно */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal {
+    width: 260px;
+    height: 260px;
+    background: linear-gradient(145deg, #111933, #0b1228);
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 📱 Адаптив */
+@media (max-width: 768px) {
+    .cards {
+        gap: 40px;
+        margin-top: 60px;
+    }
+
+    .square {
+        width: 150px;
+        height: 150px;
+    }
+
+    .moon {
+        width: 90px;
+        height: 90px;
+        right: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<div class="shooting-star"></div>
+
+<h1>Murder mystery CIS</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <div class="square">
+            <img src="https://i.ibb.co/3KPMzhN/photo1-png.png">
+        </div>
+        <h2>Corrupt</h2>
+        <div class="price">10$</div>
+        <button onclick="openModal()">Pay</button>
+    </div>
+
+    <div class="card">
+        <div class="square">
+            <img src="https://i.ibb.co/mVzhvRbY/photo2-png.png">
+        </div>
+        <h2>Bat</h2>
+        <div class="price">3$</div>
+        <button onclick="openModal()">Pay</button>
+    </div>
+
+    <div class="card">
+        <div class="square">
+            <img src="https://i.ibb.co/JjVg9jxZ/photo3-png.png">
+        </div>
+        <h2>Icepiercer</h2>
+        <div class="price">3.5$</div>
+        <button onclick="openModal()">Pay</button>
+    </div>
+
+    <div class="card">
+        <div class="square">
+            <img src="https://i.ibb.co/sv9WytL4/photo4-png.png">
+        </div>
+        <h2>Harvester</h2>
+        <div class="price">5$</div>
+        <button onclick="openModal()">Pay</button>
+    </div>
+
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="modal">
+        <div class="close" onclick="closeModal()">✖</div>
+        Телеграм:<br>
+        <b>@Fechkas</b>
+    </div>
+</div>
+
+<script>
+/* Генерация звёзд */
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 200; i++) {
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 3 + 1) + "s";
+    starsContainer.appendChild(star);
+}
+
+function openModal() {
+    document.getElementById("overlay").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>
